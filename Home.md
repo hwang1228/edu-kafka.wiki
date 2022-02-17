@@ -78,7 +78,7 @@ Kafka의 message 를 수신하는 consumer 는 각기 고유의 consumer id 혹�
 
 ### 3-1 Producer
 
-```
+```java
 Map<String, Object> configs = new HashMap<>();
 configs.put(ProducerConfig.BOOTSTRAP_SERVERS_CONFIG, "182.195.128.123:9092,182.195.128.124:9092");
 configs.put(ProducerConfig.KEY_SERIALIZER_CLASS_CONFIG, StringSerializer.class);
@@ -94,7 +94,7 @@ kafkaTemplate.send("TOPIC", "MESSAGEKEY", new Object()/* payload */);
 
 ### 3-2 Consumer
 
-```
+```java
 @KafkaListener(topics = {"TOPIC"}, groupId = "consumerGroupId", containerFactory="containerFactory")
 public void kafkaListener(
 		@Header(KafkaHeaders.RECEIVED_TOPIC) String topic,
